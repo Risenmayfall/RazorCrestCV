@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c05dadfbb7f7d6e458a010595f21548b, type: 3}
+  m_Name: RazorProfile
+  m_EditorClassIdentifier: Assembly-CSharp::RazorCrest.RazorProfile
+  displayName: Mehmet Ali YILMAZ
+  role: "Yaz\u0131l\u0131mc\u0131"
+  sections:
+  - title: Yetenekler
+    introduction: 
+    records:
+    - title: "Programlama ve yaz\u0131l\u0131m"
+      detail: 'Python
+
+        JS
+
+        C#'
+      link: 
+      hideSubmenu: 0
+    - title: "Problem \xE7\xF6zme ve analitik d\xFC\u015F\xFCnme"
+      detail: 
+      link: 
+      hideSubmenu: 1
+    - title: "\u0130leti\u015Fim ve sunum"
+      detail: 
+      link: 
+      hideSubmenu: 1
+    - title: "Tak\u0131m \xE7al\u0131\u015Fmas\u0131 ve koordinasyon"
+      detail: 
+      link: 
+      hideSubmenu: 1
+    - title: "Zaman y\xF6netimi"
+      detail: 
+      link: 
+      hideSubmenu: 1
+    - title: Disiplin
+      detail: 
+      link: 
+      hideSubmenu: 1
+    - title: Liderlik ve organizasyon
+      detail: 
+      link: 
+      hideSubmenu: 1
+    - title: "H\u0131zl\u0131 \xF6\u011Frenme ve uyum"
+      detail: 
+      link: 
+      hideSubmenu: 1
+    - title: Diller
+      detail: "\u0130ngilizce B2\r\n\u0130spanyolca A1"
+      link: 
+      hideSubmenu: 0
+    - title: "Spor ge\xE7mi\u015Fi"
+      detail: "Hentbol (eski elit)\r\nBasketbol (hobi)\r\nDayan\u0131kl\u0131l\u0131k atleti (aktif)"
+      link: 
+      hideSubmenu: 0
+  - title: Deneyimler
+    introduction: 
+    records:
+    - title: "E\u011Fitim"
+      detail: "Bursa Uluda\u011F \xDCniversitesi\r\nBilgisayar ve \xD6\u011Fretim Teknolojileri \xD6\u011Fretmenli\u011Fi"
+      link: 
+      hideSubmenu: 0
+    - title: "Tecr\xFCbe"
+      detail: "ALGORYA Akademi \u2014 Stajyer \xD6\u011Fretmenlik (1 y\u0131l)\r\n\xC7YDD \u2014 Kodlamaca \xD6\u011Fretmenlik (Aktif)"
+      link: 
+      hideSubmenu: 0
+    - title: Sertifika
+      detail: 
+      link: 
+      hideSubmenu: 0
+  - title: "\u0130leti\u015Fim"
+    introduction: "Buradan ileti\u015Fim kurabilirsiniz."
+    records:
+    - title: GitHub
+      detail: github.com/Risenmayfall
+      link: https://github.com/Risenmayfall
+      hideSubmenu: 0
+    - title: E-posta
+      detail: mehmettalii34@gmail.com
+      link: mailto:mehmettalii34@gmail.com
+      hideSubmenu: 0

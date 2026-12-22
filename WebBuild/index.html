@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RazorCrestCV</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #071017; color: #e1f5fa; font-family: system-ui, sans-serif; }
+    #game-shell { position: relative; width: 100%; height: 100%; height: 100dvh; overflow: hidden; background: #071017; }
+    #game-shell:fullscreen, #game-shell:-webkit-full-screen { width: 100%; height: 100%; }
+    #unity-canvas { display: block; width: 100%; height: 100%; background: #071017; }
+    #fullscreen-button {
+      position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 5; display: flex; align-items: center; gap: 9px; padding: 11px 15px;
+      color: #e4faff; background: rgba(9, 28, 37, .93); border: 1px solid #6bd8ec; border-radius: 6px;
+      font-size: 14px; font-weight: 650; cursor: pointer; box-shadow: 0 3px 14px #0008;
+    }
+    #fullscreen-button:hover { background: #163b49; }
+    #fullscreen-button:focus-visible { outline: 3px solid #ffc36a; outline-offset: 3px; }
+    #fullscreen-button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #loading { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; background: #071017; z-index: 3; }
+    #progress-track { width: min(300px, 70vw); height: 5px; background: #213842; }
+    #progress-fill { width: 0; height: 100%; background: #6bd8ec; }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) { #fullscreen-button { right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); padding: 8px 10px; font-size: 12px; } }
+  </style>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="unity-canvas" tabindex="-1" aria-label="Razor Crest portfolyo"></canvas>
+    <div id="loading" role="status">
+      <strong>Razor Crest yükleniyor</strong>
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+    <button id="fullscreen-button" type="button" aria-label="Tam ekranı aç" aria-pressed="false" title="Tam ekranı aç">
+      <svg id="fullscreen-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5"/></svg>
+      <span id="fullscreen-label">Tam ekran</span>
+    </button>
+  </main>
+  <script>
+    const shell = document.getElementById("game-shell");
+    const canvas = document.getElementById("unity-canvas");
+    const button = document.getElementById("fullscreen-button");
+    const label = document.getElementById("fullscreen-label");
+    const icon = document.querySelector("#fullscreen-icon path");
+    let unityInstance = null;
+    const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+    function updateFullscreenButton() {
+      const active = !!fullscreenElement();
+      const text = active ? "Tam ekrandan çık" : "Tam ekran";
+      label.textContent = text;
+      button.setAttribute("aria-label", active ? text : "Tam ekranı aç");
+      button.setAttribute("aria-pressed", String(active));
+      button.title = text;
+      icon.setAttribute("d", active
+        ? "M3 8h5V3 M21 8h-5V3 M8 21v-5H3 M16 21v-5h5"
+        : "M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5");
+    }
+    button.addEventListener("click", async () => {
+      try {
+        if (fullscreenElement()) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) await exit.call(document);
+        } else {
+          const enter = shell.requestFullscreen || shell.webkitRequestFullscreen;
+          if (enter) await enter.call(shell);
+          else if (unityInstance && unityInstance.SetFullscreen) unityInstance.SetFullscreen(1);
+        }
+      } catch (error) {
+        console.warn("Tam ekran açılamadı.", error);
+      }
+      updateFullscreenButton();
+      canvas.focus({ preventScroll: true });
+    });
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+    const buildUrl = "Build";
+    const loader = document.createElement("script");
+    loader.src = buildUrl + "/WebBuild.loader.js";
+    loader.onload = () => {
+      const config = {
+        dataUrl: buildUrl + "/WebBuild.data",
+        frameworkUrl: buildUrl + "/WebBuild.framework.js",
+        codeUrl: buildUrl + "/WebBuild.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "RazorCrestCV",
+        productVersion: "1.0"
+      };
+      createUnityInstance(canvas, config, progress => {
+        document.getElementById("progress-fill").style.width = (progress * 100) + "%";
+      }).then(instance => {
+        unityInstance = instance;
+        document.getElementById("loading").hidden = true;
+      }).catch(error => {
+        document.getElementById("loading").textContent = "Unity yüklenemedi. Sayfayı yenileyip tekrar dene.";
+        console.error(error);
+      });
+    };
+    loader.onerror = () => {
+      document.getElementById("loading").textContent = "Web dosyaları yüklenemedi.";
+    };
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>
