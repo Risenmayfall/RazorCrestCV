@@ -1,45 +1,50 @@
 # Razor Crest CV
 
-Unity 6000.7 ile hazırlanmış etkileşimli kokpit portfolyosu.
+**Mehmet Ali YILMAZ · Yazılımcı**
 
-## Açılış
+[Canlı portfolyoyu aç](https://razor-crest-cv.vercel.app)
 
-Unity Hub’da `RazorCrestCV` klasörünü aç. `Assets/RazorCrest/Scenes/RazorCrest.unity` sahnesinde **Play** düğmesine bas.
+Razor Crest CV, kişisel özgeçmişimi Star Wars evreninden ilham alan etkileşimli bir 3D kokpit deneyimiyle sunduğum Unity projesidir. Ziyaretçiler geminin kokpitindeki kontrollerle yeteneklerimi, deneyimlerimi ve iletişim bilgilerimi keşfedebilir.
 
-Girişte kamera gemiye yaklaşır ve kokpite geçer. **Boşluk**, **Esc** veya **Atla** düğmesiyle girişi geçebilirsin.
+## Kokpit deneyimi
 
-## Etkileşimler
+- **Sinematik giriş** — Kamera gemiye yaklaşır ve kokpite geçer.
+- **Yetenekler** — Mando sıçrama şalterini kullanır. Gemi ışık hızına geçerken holografik yetenek ekranı açılır.
+- **Deneyimler** — Grogu topu kendisine çeker ve kamera holograma yaklaşır. Ekran kapanırken Mando topu yerine koyar.
+- **İletişim** — Mando kokpit kontrolünü kullanarak GitHub ve e-posta bağlantılarını açar.
+- **Canlı karakterler** — Grogu fare imlecini takip eder. Karakter hareketleri, ses efektleri ve ışık geçişleri kokpit deneyimine eşlik eder.
+- **Tarayıcı desteği** — Web sürümünde sağ alttaki düğmeyle tam ekrana geçilebilir.
 
-Kokpitte alttaki büyük düğmelere tıkla veya **1**, **2**, **3** tuşlarını kullan.
+Kokpit kontrollerine tıklayabilir veya **1**, **2**, **3** tuşlarını kullanabilirsiniz. Açık ekranları sağ üstteki çarpıyla ya da **Esc** ile kapatabilirsiniz.
 
-- **1 / Yetenekler** — Mando sıçrama şalterini kullanır. Kamera dışarı geçer, ışık hızı çizgileri belirir ve holografik kayıt açılır. Çarpıya basınca gemi ışık hızından çıkar ve kamera kokpite döner.
-- **2 / Deneyimler** — Grogu topu kendisine çeker. Kamera yaklaşır ve hologram açılır. Çarpıya basınca Mando topu Grogu’dan alıp şaltere yerleştirir.
-- **3 / İletişim** — Mando üstteki tuşa basarak hologramı açar. Çarpıya basınca tekrar tuşa uzanır.
+## Özgeçmişimde neler var?
 
-Kokpitteki kontrollere de tıklayabilirsin. Açık kayıtları sağ üstteki çarpı veya Esc ile kapatabilirsin. Geçiş bitene kadar yeni bir kontrol seçilemez.
+**Eğitim**
 
-## Kendi CV bilgilerini yazma
+Bursa Uludağ Üniversitesi, Bilgisayar ve Öğretim Teknolojileri Öğretmenliği
 
-1. Project penceresinde `Assets/RazorCrest/Data/RazorProfile.asset` dosyasını seç.
-2. Inspector’da **Display Name** ve **Role** alanlarına adını ve unvanını yaz.
-3. **Sections** listesindeki Yetenekler, Deneyimler ve İletişim bölümlerini aç. Bölüm sırasını koru.
-4. Her bölümde **Introduction** alanına kısa açıklama yazabilirsin. **Records** listesinin **Size** değerini artırıp her kaydın **Title**, **Detail** ve isteğe bağlı **Link** alanlarını doldur.
-5. Bağlantılar için `https://` veya `mailto:` kullan. Değişiklikleri kaydet ve Play ile kontrol et.
+**Deneyim**
 
-Başlangıçta kişisel kayıtlar boştur. Kokpit ve karakterler stilize 3D modellerdir.
+- ALGORYA Akademi · Stajyer Öğretmenlik (1 yıl)
+- ÇYDD Kodlamaca · Öğretmenlik (aktif)
 
-## Sesler
+**Yetenekler ve ilgi alanları**
 
-Kokpit uğultusu, giriş geçişi, şalterler, hologram, Grogu’nun top hareketi ve ışık hızı için özgün sesler `Assets/RazorCrest/Resources/CockpitAudio` klasöründedir. Sesler hareketlerle birlikte çalar. Kokpitteki **Ses açık / Ses kapalı** düğmesi tercihini hatırlar.
+- Python, JavaScript ve C#
+- Problem çözme ve analitik düşünme, iletişim ve sunum
+- Takım çalışması ve koordinasyon, zaman yönetimi, disiplin
+- Liderlik ve organizasyon, hızlı öğrenme ve uyum
+- İngilizce B2, İspanyolca A1
+- Hentbol (eski elit), basketbol (hobi), dayanıklılık atleti (aktif)
 
-Ses dosyalarını yeniden üretmek için `Tools/CockpitSoundSynth.cs` içindeki `CockpitSoundSynth.Generate` yöntemini kullanabilirsin. Ses dengeleri `Assets/RazorCrest/Runtime/CockpitAudio.cs` dosyasında ayarlanır.
+## Proje hakkında
 
-## Yetenek alt menüleri
+Proje Unity 6000.7 ile geliştirildi. 3D sahne, karakter animasyonları ve etkileşimler C# ile hazırlanmıştır. Web sürümü Unity Web çıktısı olarak Vercel’de yayımlanır. Ses efektleri kokpit, karakterler ve geçişlerle birlikte çalışır.
 
-Yetenekler listesindeki her başlık kendi iç ekranını açar. **Geri** veya **Esc** listeye döner. İçerik için `RazorProfile.asset → Sections → Yetenekler → Records` içindeki ilgili kaydın **Detail** alanını düzenle. İsteğe bağlı **Link** alanı da iç ekranda bağlantı düğmesi oluşturur.
+## İletişim
 
-## Web sürümünde tam ekran
+- [GitHub](https://github.com/Risenmayfall)
+- [E-posta](mailto:mehmettalii34@gmail.com)
+- [Canlı Razor Crest CV](https://razor-crest-cv.vercel.app)
 
-Unity’de **File → Build Profiles → Web → Build** ile web çıktısını oluştur. Web şablonu **RazorCrest** olarak seçildi. Sayfanın sağ altındaki **Tam ekran** düğmesi tarayıcının tam ekranını açar ve kapatır. Tarayıcının desteklediği yerlerde Esc ile de çıkılabilir.
-
-Web çıktısını bir web sunucusu üzerinden aç. Unity’nin sıkıştırılmış çıktısını kullanıyorsan sunucunun ilgili sıkıştırma başlıklarını doğru göndermesi gerekir. Başka bir siteye gömüyorsan iframe’e `allowfullscreen` izni ver.
+Star Wars evreninden esinlenen kişisel bir hayran projesidir.
