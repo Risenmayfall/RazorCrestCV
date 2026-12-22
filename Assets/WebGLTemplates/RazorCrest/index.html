@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{{ PRODUCT_NAME }}}</title>
+  <link rel="stylesheet" href="mobile.css">
   <style>
     * { box-sizing: border-box; }
     html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #071017; color: #e1f5fa; font-family: system-ui, sans-serif; }
@@ -23,12 +24,27 @@
     #progress-track { width: min(300px, 70vw); height: 5px; background: #213842; }
     #progress-fill { width: 0; height: 100%; background: #6bd8ec; }
     [hidden] { display: none !important; }
-    @media (max-width: 600px) { #fullscreen-button { right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); padding: 8px 10px; font-size: 12px; } }
+    @media (pointer: coarse) {
+      #unity-canvas { touch-action: none; }
+      #fullscreen-button { right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); bottom: auto; width: 44px; height: 44px; padding: 10px; justify-content: center; }
+      #fullscreen-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    }
   </style>
 </head>
 <body>
   <main id="game-shell">
-    <canvas id="unity-canvas" tabindex="-1" aria-label="Razor Crest portfolyo"></canvas>
+    <header id="mobile-heading"><strong>RAZOR CREST</strong><span>Mehmet Ali YILMAZ · Portfolyo</span></header>
+    <div id="viewport"><canvas id="unity-canvas" tabindex="-1" aria-label="Razor Crest portfolyo"></canvas></div>
+    <section id="mobile-console" aria-label="Portfolyo bölümleri">
+      <p id="mobile-status" role="status">Kokpit hazırlanıyor</p>
+      <button id="mobile-skip" type="button">Girişi atla</button>
+      <nav id="mobile-nav" aria-label="Bölüm seçimi">
+        <button type="button" data-section="0">Yetenekler</button>
+        <button type="button" data-section="1">Deneyimler</button>
+        <button type="button" data-section="2">İletişim</button>
+      </nav>
+      <article id="mobile-record" hidden></article>
+    </section>
     <div id="loading" role="status">
       <strong>Razor Crest yükleniyor</strong>
       <div id="progress-track"><div id="progress-fill"></div></div>
@@ -38,9 +54,18 @@
       <span id="fullscreen-label">Tam ekran</span>
     </button>
   </main>
+  <script src="mobile-profile.js"></script>
+  <script src="mobile.js"></script>
   <script>
     const shell = document.getElementById("game-shell");
     const canvas = document.getElementById("unity-canvas");
+    const touchDevice = navigator.maxTouchPoints > 0 &&
+      (matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+    // Unity 6000.7's touch callback can throw SuspendError with JSPI enabled.
+    // Select Unity's non-JSPI path before loading the engine on touch devices.
+    if (touchDevice && typeof WebAssembly !== "undefined") {
+      try { delete WebAssembly.promising; delete WebAssembly.Suspending; } catch (_) {}
+    }
     const button = document.getElementById("fullscreen-button");
     const label = document.getElementById("fullscreen-label");
     const icon = document.querySelector("#fullscreen-icon path");
@@ -80,6 +105,7 @@
     loader.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
     loader.onload = () => {
       const config = {
+        devicePixelRatio: touchDevice ? 1 : window.devicePixelRatio,
         dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
         frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
         codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
@@ -93,6 +119,7 @@
       }).then(instance => {
         unityInstance = instance;
         document.getElementById("loading").hidden = true;
+        if (window.RazorMobile) window.RazorMobile.start(instance);
       }).catch(error => {
         document.getElementById("loading").textContent = "Unity yüklenemedi. Sayfayı yenileyip tekrar dene.";
         console.error(error);
